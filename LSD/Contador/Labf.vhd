@@ -33,7 +33,6 @@ PORT (
 	HEX0 : out std_logic_vector(7 downto 0));		
 END component;
 
--- Quando simulamos nunca metemos o CLKDIV, caso contrário o CLOCK passa sempre por este componente
 component CLKDIV 
 generic(div: natural := 50000000);
 port ( 

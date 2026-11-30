@@ -60,7 +60,7 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DataIn[3]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to UpDown
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to PL
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CE
-#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SW[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to RST
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clear
 set_location_assignment PIN_C10 -to DataIn[0]
 set_location_assignment PIN_C11 -to DataIn[1]
@@ -70,7 +70,7 @@ set_location_assignment PIN_C12 -to DataIn[3]
 set_location_assignment PIN_B12 -to UpDown
 set_location_assignment PIN_A13 -to PL
 set_location_assignment PIN_A14 -to CE
-#set_location_assignment PIN_B14 -to SW[8]
+set_location_assignment PIN_B14 -to RST
 set_location_assignment PIN_F15 -to clear
 
 #============================================================
@@ -350,9 +350,9 @@ set_location_assignment PIN_D15 -to HEX0[7]
 #============================================================
 # KEY
 #============================================================
-set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to RST
+#set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to KEY[0]
 #set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to KEY[1]
-set_location_assignment PIN_B8 -to RST
+#set_location_assignment PIN_B8 -to KEY[0]
 #set_location_assignment PIN_A7 -to KEY[1]
 
 #============================================================
@@ -525,7 +525,7 @@ set_global_assignment -name DEVICE 10M50DAF484C6GES
 set_global_assignment -name TOP_LEVEL_ENTITY Labf
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 15.1.0
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "17:45:13 JUNE 17,2016"
-set_global_assignment -name LAST_QUARTUS_VERSION "16.1.0 Lite Edition"
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
 set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 set_global_assignment -name DEVICE_FILTER_PACKAGE FBGA
 set_global_assignment -name DEVICE_FILTER_PIN_COUNT 484
