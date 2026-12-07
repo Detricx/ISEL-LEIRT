@@ -4,8 +4,7 @@ use IEEE.std_logic_1164.all;
 -- Registo de 8 bits com Enable
 entity EN is
     port(
-        CLK : in std_logic;
-        RESET : in std_logic;
+        CLK, RESET : in std_logic;
         W : in std_logic_vector(7 downto 0);
         Enable : in std_logic;
         O : out std_logic_vector(7 downto 0)
