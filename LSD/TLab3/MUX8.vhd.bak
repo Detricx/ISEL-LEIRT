@@ -1,0 +1,16 @@
+LIBRARY IEEE;
+use IEEE.std_logic_1164.all;
+
+entity XXX is
+	port(
+		: in std_logic_vector(3 downto 0);
+		: in std_logic;
+		: out std_logic_vector(3 downto 0);
+		: out std_logic);
+end XXX;
+
+architecture ARCH_XXX of XXX is
+
+begin
+	
+end ARCH_XX;

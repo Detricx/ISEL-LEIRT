@@ -1,0 +1,16 @@
+LIBRARY IEEE;
+use IEEE.std_logic_1164.all;
+
+entity DEC2 is
+	port(
+		: in std_logic_vector(3 downto 0);
+		: in std_logic;
+		: out std_logic_vector(3 downto 0);
+		: out std_logic);
+end DEC2;
+
+architecture ARCH_DEC2 of DEC2 is
+
+begin
+	
+end ARCH_DEC2;
