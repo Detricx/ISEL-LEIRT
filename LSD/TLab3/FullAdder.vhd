@@ -2,8 +2,8 @@ LIBRARY IEEE;
 use IEEE.std_logic_1164.all;
 
 entity FULLADDER is
-	PORT ( A: in std_logic;
-	B: in std_logic;
+	PORT ( 
+	A, B: in std_logic;
 	Cin: in std_logic;
 	R: out std_logic;
 	Cout: out std_logic);

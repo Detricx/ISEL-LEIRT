@@ -1,15 +1,20 @@
 architecture ARCH_ADDER of ADDER is component FULLADDER
-	PORT ( A: in std_logic;
-		B: in std_logic;
+	PORT (
+		A, B: in std_logic;
 		Cin: in std_logic;
 		R: out std_logic;
 		Cout: out std_logic);
 end component;
 
-signal C1,C2,C3: std_logic;
-	begin
+signal C1, C2, C3, C4, C5, C6, C7 : std_logic;
+
+begin
 	FA0: FULLADDER port map (A => A(0), B=>B(0), Cin => C0, R=> S(0), Cout => C1);
 	FA1: FULLADDER port map (A => A(1), B=>B(1), Cin => C1, R=> S(1), Cout => C2);
 	FA2: FULLADDER port map (A => A(2), B=>B(2), Cin => C2, R=> S(2), Cout => C3);
 	FA3: FULLADDER port map (A => A(3), B=>B(3), Cin => C3, R=> S(3), Cout => C4);
+	FA4: FULLADDER port map (A => A(4), B=>B(4), Cin => C4, R=> S(4), Cout => C5);
+	FA5: FULLADDER port map (A => A(5), B=>B(5), Cin => C3, R=> S(5), Cout => C6);
+	FA6: FULLADDER port map (A => A(6), B=>B(6), Cin => C3, R=> S(6), Cout => C7);
+	FA7: FULLADDER port map (A => A(7), B=>B(7), Cin => C3, R=> S(7), Cout => C8);
 end arch_adder;
