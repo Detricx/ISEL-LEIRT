@@ -1,21 +1,45 @@
 LIBRARY IEEE;
-use IEEE.std_logic_1164.all;
+USE IEEE.STD_LOGIC_1164.ALL;
 
-entity Controlo is
-	port(
-		OP: in std_logic_vector(1 downto 0);
-		Start: in std_logic;
-		CLK, RST: in std_logic;
-		
-		SelIn: out std_logic
-		
-		SD, WR: out std_logic;
-		
-		SX,SY,SO: out std_logic);
-end Controlo;
+ENTITY Controlo IS
+PORT(
+    CLK : IN STD_LOGIC;
+    RST : IN STD_LOGIC;
+    OP : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
+    Start : IN STD_LOGIC;
 
-architecture ARCH_Controlo of Controlo is
+    SelIn : OUT STD_LOGIC;
 
-begin
-	
-end ARCH_Controlo;
+    SD : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+    WR : OUT STD_LOGIC;
+
+    SX, SY, SO : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+    OPau : OUT STD_LOGIC;
+
+    Concluido : OUT STD_LOGIC
+);
+END Controlo;
+
+ARCHITECTURE logicFunction OF Controlo IS
+
+	component CLKDIV
+		generic(div: natural := 50000000);
+		port ( 
+			clk_in: in std_logic;
+			clk_out: out std_logic
+		);
+	end component;
+
+    SIGNAL clks : STD_LOGIC;
+
+BEGIN
+    U0 : CLKDIV
+    PORT MAP( 
+        clk_in => CLK,
+        clk_out => clks
+    );
+
+    -- A lógica de controlo utiliza clks como relógio.
+	-- Quero que o Controlo utilize o relógio dividido (clks) para todas as operações, substituindo completamente o CLK original
+
+END logicFunction;
