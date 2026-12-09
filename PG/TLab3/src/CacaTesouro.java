@@ -1,3 +1,4 @@
+import java.util.Random;
 import java.util.Scanner;
 
 public class CacaTesouro {
@@ -50,14 +51,10 @@ public class CacaTesouro {
         char[][] tabuleiro = new char[LINHAS][COLUNAS];
         boolean[][] revelado = new boolean[LINHAS][COLUNAS]; // começa tudo a false
 
-        // O gerador de números aleatórios guarda o seu "estado" num array de 1 posição.
-        // Usamos um array porque os métodos conseguem alterar o conteúdo de um array
-        // recebido por parâmetro (com um simples long isso não era possível).
-        long[] gerador = new long[1];
-
         // Debug, semente fixa, caso contrario, semente aleatória
-        if (DEBUG) gerador[0] = SEMENTE_FIXA;
-        else gerador[0] = System.currentTimeMillis(); 
+        Random gerador;
+        if (DEBUG) gerador = new Random(SEMENTE_FIXA);
+        else gerador = new Random(System.currentTimeMillis());
 
         gerarTabuleiro(tabuleiro, gerador);
 
@@ -162,15 +159,13 @@ public class CacaTesouro {
         sc.close();
     }
 
-    // Devolve um número inteiro "aleatório" entre 0 e limite-1.
-    static int proximoAleatorio(long[] estado, int limite) {     
-        // Provocar uma nova aleatoriedade no estado
-         estado[0] = estado[0] * 48271L % 2147483647L;
-        return (int) (estado[0] % limite);
+    // Devolve um número inteiro aleatório entre 0 e limite-1.
+    static int proximoAleatorio(Random gerador, int limite) {
+        return gerador.nextInt(limite);
     }
 
     // Criação do tabuleiro e colocação das peças
-    static void gerarTabuleiro(char[][] tabuleiro, long[] gerador) {
+    static void gerarTabuleiro(char[][] tabuleiro, Random gerador) {
         
         // Percorre todas as posições do tabuleiro e coloca paredes no contorno e espaços vazios no interior
         for (int linha = 0; linha < LINHAS; linha++) {
@@ -191,7 +186,7 @@ public class CacaTesouro {
     }
 
     // Coloca peças em posições aleatórias do tabuleiro respeitando as regras do jogo
-    static void colocarPecas(char[][] tabuleiro, long[] gerador, char peca, int quantidade) {
+    static void colocarPecas(char[][] tabuleiro, Random gerador, char peca, int quantidade) {
         
         // Contador de peças colocadas
         int colocadas = 0;
