@@ -39,7 +39,7 @@
 
 set_global_assignment -name FAMILY "MAX 10"
 set_global_assignment -name DEVICE 10M50DAF484C6GES
-set_global_assignment -name TOP_LEVEL_ENTITY Controlo
+set_global_assignment -name TOP_LEVEL_ENTITY BancoRegistos
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 15.1.0
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "17:45:13 JUNE 17,2016"
 set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
@@ -244,21 +244,6 @@ set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
-set_global_assignment -name VHDL_FILE MUX8.vhd
-set_global_assignment -name VHDL_FILE FullAdder.vhd
-set_global_assignment -name VHDL_FILE AU.vhd
-set_global_assignment -name VHDL_FILE ArchAdder.vhd
-set_global_assignment -name VHDL_FILE AddSub.vhd
-set_global_assignment -name VHDL_FILE Adder.vhd
-set_global_assignment -name VHDL_FILE ROM.vhd
-set_global_assignment -name VHDL_FILE Controlo.vhd
-set_global_assignment -name VHDL_FILE BancoRegistos.vhd
-set_global_assignment -name VHDL_FILE DecoderHex.vhd
-set_global_assignment -name VHDL_FILE int7seg.vhd
-set_global_assignment -name VHDL_FILE Clkdiv.vhd
-set_global_assignment -name VHDL_FILE DEC2.vhd
-set_global_assignment -name VHDL_FILE DEC3.vhd
-set_global_assignment -name VHDL_FILE EN.vhd
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
@@ -447,5 +432,19 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO[32]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO[33]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO[34]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GPIO[35]
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name VHDL_FILE DEC.vhd
+set_global_assignment -name VHDL_FILE MUX8.vhd
+set_global_assignment -name VHDL_FILE FullAdder.vhd
+set_global_assignment -name VHDL_FILE AU.vhd
+set_global_assignment -name VHDL_FILE ArchAdder.vhd
+set_global_assignment -name VHDL_FILE AddSub.vhd
+set_global_assignment -name VHDL_FILE Adder.vhd
+set_global_assignment -name VHDL_FILE ROM.vhd
+set_global_assignment -name VHDL_FILE Controlo.vhd
+set_global_assignment -name VHDL_FILE BancoRegistos.vhd
+set_global_assignment -name VHDL_FILE DecoderHex.vhd
+set_global_assignment -name VHDL_FILE int7seg.vhd
+set_global_assignment -name VHDL_FILE Clkdiv.vhd
+set_global_assignment -name VHDL_FILE EN.vhd
 set_global_assignment -name VHDL_FILE MUX2.vhd
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

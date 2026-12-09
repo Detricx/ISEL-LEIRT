@@ -3,11 +3,11 @@ use IEEE.std_logic_1164.all;
 
 entity DecoderHex is
 PORT (	
-	A: in std_logic_vector(3 downto 0);		
-	clear : in std_logic;
-	HEX0, HEX1, HEX2 : out std_logic_vector(7 downto 0));
+		A: in std_logic_vector(3 downto 0);		
+		clear : in std_logic;
+		HEX0, HEX1, HEX2 : out std_logic_vector(7 downto 0);
 
-	LEDs : out std_logic_vector(7 downto 0)
+		LEDs: out std_logic_vector(7 downto 0));
 END DecoderHex;
 
 Architecture logicFuntion of DecoderHex is
@@ -29,6 +29,8 @@ signal HEX0t, HEX1t, HEX2t: std_logic_vector(7 downto 0);
 BEGIN
 
 	-- Conversao de binario para decimal
+	
+	--CRIADO POR IA E COMPREENDER CONCEITO!
     Valor <= to_integer(unsigned(A));
     Unidades <= std_logic_vector(to_unsigned(Valor mod 10, 4));
     Dezenas <= std_logic_vector(to_unsigned((Valor / 10) mod 10, 4));

@@ -16,7 +16,7 @@ use IEEE.std_logic_1164.all;
 entity MUX8 is
   port(
 	A, B, C, D : in STD_LOGIC_VECTOR(7 downto 0);
-	S : in std_logic; --SX OU SY OU SO
+	S : in STD_LOGIC_VECTOR(1 downto 0); --SX OU SY OU SO
 	O : out STD_LOGIC_VECTOR(7 downto 0));
 end MUX8;
 

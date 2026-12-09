@@ -16,7 +16,7 @@ entity BancoRegisto is
 		X,Y: out std_logic_vector(7 downto 0);
 		
 		--Saída para o Decoder HEX
-		O: out std_logic_vector(7 downto 0);
+		O: out std_logic_vector(7 downto 0));
 end BancoRegisto;
 
 architecture ARCH_BancoRegisto of BancoRegisto is
@@ -26,8 +26,7 @@ architecture ARCH_BancoRegisto of BancoRegisto is
             CLK, RESET : in std_logic;
             W : in std_logic_vector(7 downto 0);
             Enable : in std_logic;
-            O : out std_logic_vector(7 downto 0)
-        );
+            O : out std_logic_vector(7 downto 0));
     end component;
 
     component DEC
