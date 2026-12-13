@@ -1,7 +1,7 @@
 LIBRARY IEEE;
 use IEEE.std_logic_1164.all;
 
-entity BancoRegisto is
+entity BancoRegistos is
 	port(
 		CLK, RESET : in std_logic;
 		
@@ -17,9 +17,9 @@ entity BancoRegisto is
 		
 		--Saída para o Decoder HEX
 		O: out std_logic_vector(7 downto 0));
-end BancoRegisto;
+end BancoRegistos;
 
-architecture ARCH_BancoRegisto of BancoRegisto is
+architecture ARCH_BancoRegistos of BancoRegistos is
 
 	component EN
         port(
@@ -37,16 +37,15 @@ architecture ARCH_BancoRegisto of BancoRegisto is
         );
     end component;
 
-    component MUX8
-        port(
-            A, B, C, D : in std_logic_vector(7 downto 0);
-            S : in std_logic_vector(1 downto 0);
-            O : out std_logic_vector(7 downto 0)
-        );
-    end component;
+	component MUX8
+		port(
+			A, B, C, D : in std_logic_vector(7 downto 0);
+			S : in std_logic_vector(1 downto 0);
+			O : out std_logic_vector(7 downto 0));
+	end component;
 
 	signal R0, R1, R2, R3 : std_logic_vector(7 downto 0);
-    signal EnableReg : std_logic_vector(3 downto 0);
+	signal EnableReg : std_logic_vector(3 downto 0);
 	
 begin
 	U0 : EN port map( CLK => CLK, RESET => RESET, W => MUXD, Enable => EnableReg(0), O => R0 );
@@ -67,4 +66,4 @@ begin
 	
 	-- MUX_O: Seleciona o registo enviado ao Decoder HEX
 	U7 : MUX8 port map( A => R0, B => R1, C => R2, D => R3, S => SO, O => O );
-end ARCH_BancoRegisto;
+end ARCH_BancoRegistos;
