@@ -7,7 +7,7 @@ entity EN is
         CLK, RESET : in std_logic;
         W : in std_logic_vector(7 downto 0);
         Enable : in std_logic;
-        O : out std_logic_vector(7 downto 0)
+        MUXO : out std_logic_vector(7 downto 0)
     );
 end EN;
 
@@ -32,7 +32,7 @@ begin
 		SET => '0',
 		D => W(0), 
 		EN => Enable, 
-		Q => O(0)
+		Q => MUXO(0)
 	);
 
 	U1: FFD port map(
@@ -41,7 +41,7 @@ begin
 		SET => '0',
 		D => W(1), 
 		EN => Enable, 
-		Q => O(1)
+		Q => MUXO(1)
 	);
 
 	U2: FFD port map(
@@ -50,7 +50,7 @@ begin
 		SET => '0',
 		D => W(2), 
 		EN => Enable, 
-		Q => O(2)
+		Q => MUXO(2)
 	);
 
 	U3: FFD port map(
@@ -59,7 +59,7 @@ begin
 		SET => '0',
 		D => W(3), 
 		EN => Enable, 
-		Q => O(3)
+		Q => MUXO(3)
 	);
 
 	U4: FFD port map(
@@ -68,7 +68,7 @@ begin
 		SET => '0',
 		D => W(4), 
 		EN => Enable, 
-		Q => O(4)
+		Q => MUXO(4)
 	);
 
 	U5: FFD port map(
@@ -77,7 +77,7 @@ begin
 		SET => '0',
 		D => W(5), 
 		EN => Enable, 
-		Q => O(5)
+		Q => MUXO(5)
 	);
 
 	U6: FFD port map(
@@ -86,7 +86,7 @@ begin
 		SET => '0',
 		D => W(6), 
 		EN => Enable, 
-		Q => O(6)
+		Q => MUXO(6)
 	);
 
 	U7: FFD port map(
@@ -95,6 +95,6 @@ begin
 		SET => '0',
 		D => W(7), 
 		EN => Enable, 
-		Q => O(7)
+		Q => MUXO(7)
 	);
 end ARCH_EN;
