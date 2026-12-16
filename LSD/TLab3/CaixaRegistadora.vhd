@@ -12,8 +12,9 @@ PORT(
 
 	CY: out std_logic;
 	R: out std_logic_vector(7 downto 0);
-   Concluido : OUT STD_LOGIC
-);
+	HEX0, HEX1, HEX2: out std_logic_vector(7 downto 0);
+
+   Concluido : OUT STD_LOGIC);
 END CaixaRegistadora;
 
 ARCHITECTURE Arch_CaixaRegistadora OF CaixaRegistadora IS
@@ -35,7 +36,8 @@ ARCHITECTURE Arch_CaixaRegistadora OF CaixaRegistadora IS
 		Produto: in std_logic_vector(3 downto 0);
 		Preco: out std_logic_vector(5 downto 0));
 	end component;
-	
+		
+	signal SelIn: std_logic;
 	component MUX2
 		port(
 		A, B: in std_logic_vector(7 downto 0);
@@ -67,12 +69,13 @@ ARCHITECTURE Arch_CaixaRegistadora OF CaixaRegistadora IS
 	
 	component DecoderHex
 		port(
-		A: in std_logic_vector(7 downto 0);
-      clear: in std_logic;
-      HEX0, HEX1, HEX2: out std_logic_vector(7 downto 0);
-      LEDs: out std_logic_vector(7 downto 0));
-    end component;
-	 
+		bin: in std_logic_vector(7 downto 0);
+		clear: in std_logic;
+		HEX0, HEX1, HEX2: out std_logic_vector(7 downto 0));
+		end component;
+	
+	signal SD, SX, SY, SO : std_logic_vector(1 downto 0);	
+	signal WR, OPau : std_logic;
 	Component Controlo 
 		PORT(
 		OP: IN STD_LOGIC_VECTOR(1 DOWNTO 0);
@@ -84,10 +87,11 @@ ARCHITECTURE Arch_CaixaRegistadora OF CaixaRegistadora IS
 		WR: OUT STD_LOGIC;
 		SX, SY, SO: OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
 		OPau: OUT STD_LOGIC;
-		CY: out std_logic);
+		Concluido: out std_logic);
 	end component;
 
 BEGIN 
+	
 	U0 : CLKDIV PORT MAP( 
 		clk_in => CLK, 
 		clk_out => clks
@@ -112,13 +116,14 @@ BEGIN
 		clks => clks,
 		RST => RST,
 		
-		SelIn => , --Define se entra o preço da ROM ou resultado da AU
-		SD => , --Mediante Operação
-		WR => , --Mediante Operação
-		SX => , --Mediante Operação
-		SY => , --Mediante Operação
-		SO => , --Mediante Operação
-		OPau => , --Mediante Operação
+		SelIn => SelIn, --Define se entra o preco da ROM ou resultado da AU
+		SD => SD,       --Registo a escrever
+		WR => WR,       --Escreve neste passo?
+		SX => SX,       --Registo para a entrada A da AU
+		SY => SY,       --Registo para a entrada B da AU
+		SO => SO,       --Registo mostrado no display
+		OPau => OPau,   --Soma ou subtrai
+		Concluido => Concluido
 	);
 	
 	UBANCO : BancoRegistos port map(
@@ -132,7 +137,7 @@ BEGIN
 		SO => SO,
 		X => X, 
 		Y => Y, 
-		O => MUXO);
+		MUXO => MUXO);
 	
 	-- AU: OPau = '0' soma | '1' subtrai. CBi não é usado.
 	UAU: AU port map(
@@ -144,10 +149,11 @@ BEGIN
 		Cout => CY); -- Saída caso ultrapasse máx
 		
 	UHEX: DecoderHex port map(
-		A => MUXO, 
+		bin => MUXO, 
 		clear => RST, 
 		HEX0 => HEX0, 
 		HEX1 => HEX1, 
-		HEX2 => HEX2, 
-		LEDs => MUXO); --Colocado apenas para correr
+		HEX2 => HEX2);
+		
+		R <= MUXO;
 END Arch_CaixaRegistadora;

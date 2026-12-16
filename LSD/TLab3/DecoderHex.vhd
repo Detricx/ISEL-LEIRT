@@ -1,51 +1,45 @@
 LIBRARY IEEE;
 use IEEE.std_logic_1164.all;
-use IEEE.numeric_std.all;
 
-entity DecoderHex is
-PORT (	
-	A: in std_logic_vector(7 downto 0);		
-	clear : in std_logic;
-	HEX0, HEX1, HEX2 : out std_logic_vector(7 downto 0);
+entity decoderHex IS
+PORT (	bin: in std_logic_vector(7 downto 0);		
+			clear : in std_logic;
+			HEX0 : out std_logic_vector(7 downto 0);
+			HEX1 : out std_logic_vector(7 downto 0);
+			HEX2 : out std_logic_vector(7 downto 0)
+);		
+END decoderHex;
 
-	LEDs: out std_logic_vector(7 downto 0));
-END DecoderHex;
-
-Architecture logicFuntion of DecoderHex is
+Architecture logicFuntion of decoderHex is
 
 component int7seg
-PORT(
+PORT(	
 	d	:IN STD_LOGIC_vector(3 downto 0);
-	dOut	: out std_logic_vector(7 downto 0));
+	dOut	: out std_logic_vector(7 downto 0)
+	);
 END component;
 
-signal Valor : integer range 0 to 255;
+component bin2dec_int is
+    Port ( 
+	 bin : in  STD_LOGIC_VECTOR (7 downto 0);
+    dec : out  STD_LOGIC_VECTOR (11 downto 0));
+end component;
 
-signal Unidades : std_logic_vector(3 downto 0);
-signal Dezenas : std_logic_vector(3 downto 0);
-signal Centenas : std_logic_vector(3 downto 0);
-
-signal HEX0t, HEX1t, HEX2t: std_logic_vector(7 downto 0);
+signal HEX0t: std_logic_vector(7 downto 0);
+signal HEX1t: std_logic_vector(7 downto 0);
+signal HEX2t: std_logic_vector(7 downto 0);
+signal dec: std_logic_vector(11 downto 0);
 
 BEGIN
 
-	-- Conversao de binario para decimal
-	Valor <= to_integer(unsigned(A));
-	Unidades <= std_logic_vector(to_unsigned(Valor mod 10, 4));
-	Dezenas <= std_logic_vector(to_unsigned((Valor / 10) mod 10, 4));
-	Centenas <= std_logic_vector(to_unsigned(Valor / 100, 4));
+HEX0 <= HEX0t when clear = '0' else "11111111";
+HEX1 <= HEX1t when clear = '0' else "11111111";
+HEX2 <= HEX2t when clear = '0' else "11111111";
 
-	-- Descodificacao dos tres displays
-	U0 : int7seg port map(Unidades, HEX0t);
-	U1 : int7seg port map(Dezenas, HEX1t);
-	U2 : int7seg port map(Centenas, HEX2t);
+U0: int7seg port map(dec(3 downto 0), HEX0t);
+U1: int7seg port map(dec(7 downto 4), HEX1t);
+U2: int7seg port map(dec(11 downto 8), HEX2t);
 
-	-- Limpeza dos displays
-	HEX0 <= HEX0t when clear = '0' else "11111111";
-	HEX1 <= HEX1t when clear = '0' else "11111111";
-	HEX2 <= HEX2t when clear = '0' else "11111111";
-	
-	-- Representacao binaria nos LEDs
-	LEDs <= A;
-
-END logicFuntion;
+U3: bin2dec_int port map (bin => bin, dec => dec);
+									
+END logicFuntion;	
