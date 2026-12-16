@@ -58,6 +58,7 @@ ARCHITECTURE Arch_CaixaRegistadora OF CaixaRegistadora IS
 	 
 	signal Rau : std_logic_vector(7 downto 0);
 	signal X, Y: std_logic_vector(7 downto 0);
+	signal CoutAU: std_logic; -- Servirá para transmitir ao controlo
 	-- Saída - R | Entradas - X e Y
 	component AU
 		port(
@@ -82,6 +83,8 @@ ARCHITECTURE Arch_CaixaRegistadora OF CaixaRegistadora IS
 		Start: IN STD_LOGIC;
 		clks: IN STD_LOGIC;
 		RST: IN STD_LOGIC;
+		Cout: in std_logic;
+		
 		SelIn: OUT STD_LOGIC;
 		SD: OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
 		WR: OUT STD_LOGIC;
@@ -91,12 +94,13 @@ ARCHITECTURE Arch_CaixaRegistadora OF CaixaRegistadora IS
 	end component;
 
 BEGIN 
-	
-	U0 : CLKDIV PORT MAP( 
-		clk_in => CLK, 
-		clk_out => clks
-	);
-	
+		
+	clks <= CLK;
+--	U0 : CLKDIV PORT MAP( 
+--		clk_in => CLK, 
+--		clk_out => clks
+--	);
+
 	UROM  : ROM port map( 
 		Produto => Produto, 
 		Preco => Preco);
@@ -116,9 +120,11 @@ BEGIN
 		clks => clks,
 		RST => RST,
 		
+		Cout => CoutAU,
+		
 		SelIn => SelIn, --Define se entra o preco da ROM ou resultado da AU
 		SD => SD,       --Registo a escrever
-		WR => WR,       --Escreve neste passo?
+		WR => WR,       
 		SX => SX,       --Registo para a entrada A da AU
 		SY => SY,       --Registo para a entrada B da AU
 		SO => SO,       --Registo mostrado no display
@@ -146,7 +152,7 @@ BEGIN
 		CBi => '0', 
 		OPau => OPau,
 		R => Rau, 
-		Cout => CY); -- Saída caso ultrapasse máx
+		Cout => CoutAU); -- Saída caso ultrapasse máx
 		
 	UHEX: DecoderHex port map(
 		bin => MUXO, 
@@ -156,4 +162,5 @@ BEGIN
 		HEX2 => HEX2);
 		
 		R <= MUXO;
+		CY <= CoutAU;
 END Arch_CaixaRegistadora;

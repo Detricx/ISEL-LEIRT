@@ -11,10 +11,12 @@ USE IEEE.STD_LOGIC_1164.ALL;
 --   0001 registar 1 : R1 = preco da ROM     01 anular ultimo produto
 --   0010 registar 2 : R0 = R0 + R1          10 anular compra
 --   0011 registar   : espera (Start = 1)    11 efetivar e pagar
+
 --   0100 anular ult.: R0 = R0 - R1
 --   0101 anular ult.: espera
 --   0110 anular comp: espera (mostra o total, so zera quando largar o Start)
 --   0111 anular comp: R0 = R0 - R0 = 0
+
 --   1000 pagar 1    : R2 = R2 + R0
 --   1001 pagar 2    : R0 = R0 - R0 = 0
 --   1010 pagar      : espera (mostra a caixa, acende Concluido)
@@ -47,10 +49,8 @@ ARCHITECTURE arch_controlo OF Controlo IS
 	signal Estado, Prox: std_logic_vector(3 downto 0);
 	signal ProxSolto, ProxPremido: std_logic_vector(3 downto 0);
 	signal Inicio: std_logic_vector(3 downto 0);
-
 BEGIN
-
-	-- 1) ESTADO ATUAL (4 FFD, todos com o mesmo clks).
+	-- 1) ESTADO ATUAL (4 FFD).
 	E0: FFD port map(CLK => clks, RESET => RST, SET => '0', D => Prox(0), EN => '1', Q => Estado(0));
 	E1: FFD port map(CLK => clks, RESET => RST, SET => '0', D => Prox(1), EN => '1', Q => Estado(1));
 	E2: FFD port map(CLK => clks, RESET => RST, SET => '0', D => Prox(2), EN => '1', Q => Estado(2));
