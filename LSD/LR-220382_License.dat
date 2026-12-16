@@ -1,0 +1,27 @@
+﻿# Altera Corporation Software and/or Intellectual Property License File - PROD
+# Issued 16 December 2026
+# Upgrade to these products will no longer be available after the Maintenance Expiration  
+# date unless licenses are renewed.  
+# Fixed Node License
+# Primary Machine Name-thinkpad
+# Primary Machine ID-NIC ID E8B1FC43A549
+# Companion ID-N/A
+# Companion ID 2-N/A
+# Product License Summary:
+# 7 Questa*- FPGA Starter Edition (License: SW-QUESTA), 1 Seat(s)
+# - Maintenance Expiration of 2027.10
+# - License Expires 16-Dec-2027
+################################################################################ 
+# FEATURE START 
+# This is license file for Questasim*-FPGA Starter Edition 
+# Number of seat licenses is 1 
+# License Expires 16-Dec-2027 
+DAEMON mgcld path_to_mgcld
+INCREMENT intelqsimstarter mgcld 2027.01 16-dec-2027 uncounted \
+    0F7DB7C0080EB20B7252 VENDOR_STRING=2CD6AFF9 HOSTID=e8b1fc43a549 \
+    ISSUER=Altera SN=2119356457 SIGN2="16B4 9FE2 234F E345 E5C2 B7F6 AC6A \
+    6C0F F9D1 5B12 5CDF 5635 C9CD CFCE E99B 1602 0339 E141 4001 9D98 3DFB \
+    D247 8E57 6FCF F3C6 1F63 C74A E36A 3376 268D"
+# FEATURE END 
+################################################################################
+# End of Altera Corporation Software and/or Intellectual Property License File - PROD. Issued 12/16/2026
