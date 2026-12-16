@@ -8,7 +8,7 @@ public class CacaTesouro {
         else => tabuleiro definido pelo utilizador a cada execução sem revelar armadilhas/tesouros
     */
 
-    static final boolean DEBUG = true;
+    static final boolean DEBUG = false;
     static final boolean CLEAN = true;
     static final long SEMENTE_FIXA = 12345L;
 
@@ -198,7 +198,6 @@ public class CacaTesouro {
             int coluna = 1 + proximoAleatorio(gerador, COLUNAS - 2);
 
             if (tabuleiro[linha][coluna] == VAZIO && !estaReservada(linha, coluna)) {
-                
                 // Inserimos a peça na posição sorteada
                 tabuleiro[linha][coluna] = peca;
                 colocadas++;
@@ -219,6 +218,7 @@ public class CacaTesouro {
         for (int linha = 0; linha < LINHAS; linha++) {
             // Construido linha a linha como uma String
             String texto = "";
+            
             for (int coluna = 0; coluna < COLUNAS; coluna++) {
                 char simbolo = tabuleiro[linha][coluna];
 
