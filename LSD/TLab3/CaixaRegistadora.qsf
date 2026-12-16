@@ -43,14 +43,22 @@ set_location_assignment PIN_F15 -to RST
 # LED
 #============================================================
 
-set_location_assignment PIN_A8 -to R[0]
-set_location_assignment PIN_A9 -to R[1]
-set_location_assignment PIN_A10 -to R[2]
-set_location_assignment PIN_B10 -to R[3]
-set_location_assignment PIN_D13 -to R[4]
-set_location_assignment PIN_C13 -to R[5]
-set_location_assignment PIN_E14 -to R[6]
-set_location_assignment PIN_D14 -to R[7]
+#set_location_assignment PIN_A8 -to R[0]
+#set_location_assignment PIN_A9 -to R[1]
+#set_location_assignment PIN_A10 -to R[2]
+#set_location_assignment PIN_B10 -to R[3]
+#set_location_assignment PIN_D13 -to R[4]
+#set_location_assignment PIN_C13 -to R[5]
+#set_location_assignment PIN_E14 -to R[6]
+#set_location_assignment PIN_D14 -to R[7]
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[0]
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[1]
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[2]
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[3]
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[4]
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[5]
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[6]
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[7]
 
 set_location_assignment PIN_A11 -to Concluido
 set_location_assignment PIN_B11 -to CY
@@ -447,18 +455,11 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Produto[2]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Produto[3]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to OP[0]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to OP[1]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[0]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[1]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[2]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[3]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[4]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[5]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[6]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to R[7]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to Concluido
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CY
 set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
 set_global_assignment -name EDA_OUTPUT_DATA_FORMAT VHDL -section_id eda_simulation
+set_global_assignment -name SOURCE_FILE CaixaRegistadora.qsf
 set_global_assignment -name VHDL_FILE CaixaRegistadora_tb.vhd
 set_global_assignment -name VHDL_FILE ROM.vhd
 set_global_assignment -name VHDL_FILE MUX8.vhd

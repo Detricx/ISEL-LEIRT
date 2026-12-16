@@ -11,7 +11,6 @@ PORT(
 	RST: IN STD_LOGIC;
 
 	CY: out std_logic;
-	R: out std_logic_vector(7 downto 0);
 	HEX0, HEX1, HEX2: out std_logic_vector(7 downto 0);
 
    Concluido : OUT STD_LOGIC);
@@ -161,6 +160,5 @@ BEGIN
 		HEX1 => HEX1, 
 		HEX2 => HEX2);
 		
-		R <= MUXO;
 		CY <= CoutAU;
 END Arch_CaixaRegistadora;

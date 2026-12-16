@@ -11,6 +11,6 @@ end FULLADDER;
 
 architecture LOGICFULLADDER of FULLADDER is
 begin
-	R <= A xor B xor Cin;
+	R <= ((A xor B) xor Cin);
 	Cout <= (A and B) or ((A xor B) and Cin);
 end LOGICFULLADDER;

@@ -12,13 +12,15 @@ entity DEC is
 	port(
 	SD : in  std_logic_vector(1 downto 0);  -- vem do Controlo
 	WR : in  std_logic;                     -- vem do Controlo
+	
+	
 	Y  : out std_logic_vector(3 downto 0));
 end DEC;
 
 architecture ARCH_DEC of DEC is
 begin
 	Y(0) <= WR and (not SD(1)) and (not SD(0));
-	Y(1) <= WR and (not SD(1)) and (    SD(0));
-	Y(2) <= WR and (    SD(1)) and (not SD(0));
-	Y(3) <= WR and (    SD(1)) and (    SD(0));
+	Y(1) <= WR and (not SD(1)) and SD(0);
+	Y(2) <= WR and SD(1) and (not SD(0));
+	Y(3) <= WR and SD(1) and SD(0);
 end ARCH_DEC;
