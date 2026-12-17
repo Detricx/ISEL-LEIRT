@@ -24,7 +24,7 @@ use IEEE.numeric_std.all;
 -- dependem so do estado. O PROXIMO ESTADO e que muda com o Start e a OP.
 -- Registos: "00" = R0 total | "01" = R1 ultimo produto | "10" = R2 caixa
 -- Nos estados que nao calculam, a AU faz R0 - R0 (SX = SY = "00", OPau = 1): o Cout fica a 0,
--- por isso o CY so acende quando a AU esta mesmo a somar/subtrair.
+-- por isso o CY so acende quando a AU esta mesmo a somar.
 
 entity ROM_Controlo is
 port(	address : in std_logic_vector(6 downto 0);
