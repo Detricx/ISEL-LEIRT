@@ -1,0 +1,80 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity ROM_Controlo is
+port(	address : in std_logic_vector(5 downto 0);
+		data    : out std_logic_vector(14 downto 0)
+		);
+end ROM_Controlo;
+
+architecture logicFunction of ROM_Controlo is
+
+begin
+
+			-- 000 IDLE
+data <=	"000000000000000" when address = "000000" else
+			"000000000000000" when address = "000001" else
+			"000000000000000" when address = "000010" else
+			"000000000000000" when address = "000011" else
+			"001000000000000" when address = "000100" else
+			"010000000000000" when address = "000101" else
+			"100000000000000" when address = "000110" else
+			"010000000000000" when address = "000111" else
+	-- 001 LOAD
+			"010001100000000" when address = "001000" else
+			"010001100000000" when address = "001001" else
+			"010001100000000" when address = "001010" else
+			"010001100000000" when address = "001011" else
+			"010001100000000" when address = "001100" else
+			"010001100000000" when address = "001101" else
+			"010001100000000" when address = "001110" else
+			"010001100000000" when address = "001111" else
+	-- 010 EXEC
+			"011100100010000" when address = "010000" else
+			"011100100010000" when address = "010001" else
+			"101110110000000" when address = "010010" else
+			"101110110000000" when address = "010011" else
+			"011100100010000" when address = "010100" else
+			"011100100010000" when address = "010101" else
+			"101110110000000" when address = "010110" else
+			"101110110000000" when address = "010111" else
+	--011 WAIT_PRO
+			"000000000000100" when address = "011000" else
+			"000000000000100" when address = "011001" else
+			"000000000000100" when address = "011010" else
+			"000000000000100" when address = "011011" else
+			"011000000000100" when address = "011100" else
+			"011000000000100" when address = "011101" else
+			"011000000000100" when address = "011110" else
+			"011000000000100" when address = "011111" else
+			--100 WAIT_TOTAL
+			"110000000000000" when address = "100000" else
+			"110000000000000" when address = "100001" else
+			"110000000000000" when address = "100010" else
+			"110000000000000" when address = "100011" else
+			"100000000000000" when address = "100100" else
+			"100000000000000" when address = "100101" else
+			"100000000000000" when address = "100110" else
+			"100000000000000" when address = "100111" else
+			-- 101 WAIT_CAIXA
+			"110000000001001" when address = "101000" else
+			"110000000001001" when address = "101001" else
+			"110000000001001" when address = "101010" else
+			"110000000001001" when address = "101011" else
+			"101000000001001" when address = "101100" else
+			"101000000001001" when address = "101101" else
+			"101000000001001" when address = "101110" else
+			"101000000001001" when address = "101111" else
+			--110 ZERA
+			"000100100000010" when address = "110000" else
+			"000100100000010" when address = "110001" else
+			"000100100000010" when address = "110010" else
+			"000100100000010" when address = "110011" else
+			"000100100000010" when address = "110100" else
+			"000100100000010" when address = "110101" else
+			"000100100000010" when address = "110110" else
+			"000100100000010" when address = "110111" else
+			--111 (nao usado
+			"000000000000000";
+
+end logicFunction;
