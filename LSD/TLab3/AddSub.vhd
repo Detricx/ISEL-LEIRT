@@ -24,13 +24,7 @@ architecture ARCH_ADDSUB of ADDSUB is
 	signal Cx : std_logic;
 
 begin
-	A0: ADDER port map (
-		A => A, 
-		B=>Bx, 
-		C0 => Cix, 
-		S=> R, 
-		C8 => Cx
-	);
+	A0: ADDER port map ( A => A, B=>Bx, C0 => Cix,  S=> R, C8 => Cx );
 
 	Cix <= Cbi xor OP;
 

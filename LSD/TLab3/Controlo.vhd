@@ -3,129 +3,70 @@ USE IEEE.STD_LOGIC_1164.ALL;
 
 ENTITY Controlo IS
 PORT(
-    CLK : IN STD_LOGIC;
-    RST : IN STD_LOGIC;
-    OP : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
-    Start : IN STD_LOGIC;
+	OP: IN STD_LOGIC_VECTOR(1 DOWNTO 0);
+	Start: IN STD_LOGIC;    -- '1' = premido
+	clks: IN STD_LOGIC;
+	RST: IN STD_LOGIC;      -- '1' = reset
+	Cout: IN STD_LOGIC;     -- vem da AU
 
-    SelIn : OUT STD_LOGIC;
-
-    SD : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
-    WR : OUT STD_LOGIC;
-
-    SX, SY, SO : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
-    OPau : OUT STD_LOGIC;
-
-    Concluido : OUT STD_LOGIC
-);
+	SelIn: OUT STD_LOGIC;   -- '0' preco da ROM | '1' resultado da AU
+	SD: OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+	WR: OUT STD_LOGIC;
+	SX, SY, SO: OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+	OPau: OUT STD_LOGIC;    -- '0' soma | '1' subtrai
+	Concluido: OUT STD_LOGIC);
 END Controlo;
 
-ARCHITECTURE logicFunction OF Controlo IS
+ARCHITECTURE arch_controlo OF Controlo IS
 
-	component CLKDIV
-	
-	generic(div: natural := 50000000);
-		port ( 
-		clk_in: in std_logic;
-		clk_out: out std_logic);
+	component FFD
+	port(
+		CLK, RESET, SET, D, EN: in std_logic;
+		Q: out std_logic);
 	end component;
+	
+	component ROM_Controlo is
+	port(	
+		address : in std_logic_vector(6 downto 0);
+		data    : out std_logic_vector(15 downto 0));
+	end component;
+	
+	signal D3, D2, D1, D0, Q3, Q2, Q1, Q0 : std_logic;
+	signal address : std_logic_vector(6 downto 0);
+	signal data : std_logic_vector(15 downto 0);
 
-	SIGNAL clks, rst_i, start_i : STD_LOGIC;
-		 
-	component ROM
-	
-		port(
-		Produto: in std_logic_vector(3 downto 0);
-		Preco: out std_logic_vector(5 downto 0));
-	end component;
-	
-	-- Criado para transformar o preço em 8 bits
-	signal Preco8: std_logic_vector(7 downto 0);
-	signal MUXD, X, Y, Rau, Odisp : std_logic_vector(7 downto 0);
-	
-	component MUX2
-	
-		port(
-		A, B: in std_logic_vector(7 downto 0);
-      SelIn : in std_logic;
-      O: out std_logic_vector(7 downto 0));
-	end component;
-	
-	component BancoRegistos
-		port(
-		CLK, RESET: in std_logic;
-		MUXD: in std_logic_vector(7 downto 0);
-      SD: in std_logic_vector(1 downto 0);
-      WR: in std_logic;
-      SX, SY, SO: in std_logic_vector(1 downto 0);
-      X, Y, O: out std_logic_vector(7 downto 0));
-	end component;
-	 
-	
-	component AU
-		port(
-		A, B: in std_logic_vector(7 downto 0);
-      CBi, OPau: in std_logic;
-      R: out std_logic_vector(7 downto 0);
-      Cout: out std_logic);
-	end component;
-	
-	
-	component DecoderHex
-		port(
-		A: in std_logic_vector(7 downto 0);
-      clear: in std_logic;
-      HEX0, HEX1, HEX2: out std_logic_vector(7 downto 0);
-      LEDs: out std_logic_vector(7 downto 0));
-    end component;
-	 
 BEGIN
-	-- Os botoes KEY dao '0' quando premidos (por defeito estao a '1').
-	-- Invertemos aqui para o resto do circuito ver '1' = premido.
-	rst_i   <= not RST;
-	start_i <= not Start;
-	 
-	U0 : CLKDIV PORT MAP( clk_in => CLK, clk_out => clks);
-	 
-	UROM  : ROM port map( Produto => Produto, Preco => Preco);
-	Preco8 <= "00" & Preco;
 
-	-- MUX_D: SelIn = '0' preco da ROM | SelIn = '1' resultado da AU
-   UMUXD : MUX2 port map(
-		A => Preco8, 
-		B => Rau, --Resultado da AU
-		SelIn => SelIn, 
-		O => MUXD)
-	;
-	 
-	UBANCO : BancoRegistos port map(
-		CLK => clks, 
-		RESET => rst_i, 
-		MUXD => MUXD,
-		SD => SD, 
-		WR => WR, 
-		SX => SX, 
-		SY => SY, 
-		SO => SO,
-		X => X, 
-		Y => Y, 
-		O => Odisp);
-												
-    -- AU: OPau = '0' soma | '1' subtrai. CBi não é usado.
-	UAU: AU port map(
-		A => X, 
-		B => Y, 
-		CBi => '0', 
-		OPau => OPau, 
-		R => Rau, 
-		Cout => Cout_au);
+	-- Registo de estado (4 flip-flops para 2^4 = 16, para 10 estados, 0000 a 1001)
+	FF_Q3: FFD port map(CLK => clks, RESET => RST, SET => '0', D => D3, EN => '1', Q => Q3);
+	FF_Q2: FFD port map(CLK => clks, RESET => RST, SET => '0', D => D2, EN => '1', Q => Q2);
+	FF_Q1: FFD port map(CLK => clks, RESET => RST, SET => '0', D => D1, EN => '1', Q => Q1);
+	FF_Q0: FFD port map(CLK => clks, RESET => RST, SET => '0', D => D0, EN => '1', Q => Q0);
 
-	UHEX: DecoderHex port map(
-		A => Odisp, 
-		clear => '0', 
-		HEX0 => HEX0, 
-		HEX1 => HEX1, 
-		HEX2 => HEX2, 
-		LEDs => Odisp); --Colocado apenas para correr
+	-- Endereco da ROM: estado atual + entradas
+	address(6) <= Q3;
+	address(5) <= Q2;
+	address(4) <= Q1;
+	address(3) <= Q0;
+	address(2) <= Start;
+	address(1) <= OP(1);
+	address(0) <= OP(0);
 
-END logicFunction;
+	ROM: ROM_Controlo port map(address => address, data => data);
+
+	-- Proximo estado
+	D3 <= data(15);
+	D2 <= data(14);
+	D1 <= data(13);
+	D0 <= data(12);
+
+	-- Saidas para o datapath
+	SelIn  <= data(11);
+	SD     <= data(10 downto 9);
+	WR     <= data(8);
+	SX     <= data(7 downto 6);
+	SY     <= data(5 downto 4);
+	SO     <= data(3 downto 2);
+	OPau     <= data(1);
+	Concluido <= data(0);
+END arch_controlo;
