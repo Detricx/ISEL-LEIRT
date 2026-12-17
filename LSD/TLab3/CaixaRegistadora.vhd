@@ -91,6 +91,13 @@ ARCHITECTURE Arch_CaixaRegistadora OF CaixaRegistadora IS
 		OPau: OUT STD_LOGIC;
 		Concluido: out std_logic);
 	end component;
+	
+	signal ENcy: std_logic;
+	component FFD
+	port(
+		CLK, RESET, SET, D, EN: in std_logic;
+		Q: out std_logic);
+	end component;
 
 BEGIN 
 		
@@ -159,6 +166,17 @@ BEGIN
 		HEX0 => HEX0, 
 		HEX1 => HEX1, 
 		HEX2 => HEX2);
-		
-		CY <= CoutAU;
+	
+	-- CY guardado: a AU so soma em dois estados (0010 e 0111), onde OPau = '0'.
+	-- Em todos os outros OPau = '1'. Por isso o FFD so atualiza nas somas e mantem o valor
+	-- (aceso, se a soma passou de 255) ate a proxima soma ou ate ao RST.
+	ENcy <= not OPau;
+	UCY: FFD port map(
+		CLK => clks, 
+		RESET => RST, 
+		SET => '0', 
+		D => CoutAU, 
+		EN => ENcy, 
+		Q => CY);
+	
 END Arch_CaixaRegistadora;
